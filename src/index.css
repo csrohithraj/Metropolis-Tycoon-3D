@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0d1620;
+    color: #eef3f8;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    user-select: text;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp custom scrollbars for management drawers */
+.mt-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.mt-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 25, 38, 0.35);
+  border-radius: 999px;
+}
+
+.mt-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 179, 209, 0.32);
+  border-radius: 999px;
+}
+
+.mt-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 179, 209, 0.52);
+}
+
+/* Architectural matte glass surfaces — solid/translucent rgba without backdrop-filter over WebGL */
+.mt-panel {
+  background: rgba(12, 21, 32, 0.90);
+  border: 1px solid rgba(158, 191, 222, 0.18);
+  box-shadow: 0 12px 32px rgba(3, 8, 16, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.mt-panel-elevated {
+  background: rgba(10, 18, 29, 0.96);
+  border: 1px solid rgba(162, 198, 232, 0.22);
+  box-shadow: 0 24px 60px rgba(2, 6, 14, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.mt-chip {
+  background: rgba(18, 30, 46, 0.88);
+  border: 1px solid rgba(162, 198, 232, 0.16);
+}
+
+.mt-btn-primary {
+  background: #2f7ae5;
+  color: #f6faff;
+  border: 1px solid rgba(140, 196, 255, 0.38);
+  box-shadow: 0 6px 18px rgba(31, 99, 204, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+
+.mt-btn-primary:hover:not(:disabled) {
+  background: #3d88f2;
+  transform: translateY(-1px);
+}
+
+.mt-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.mt-btn-ghost {
+  background: rgba(20, 34, 52, 0.72);
+  color: #d6e3f0;
+  border: 1px solid rgba(162, 198, 232, 0.18);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.mt-btn-ghost:hover:not(:disabled) {
+  background: rgba(34, 54, 79, 0.88);
+  border-color: rgba(162, 198, 232, 0.34);
+  color: #ffffff;
+}
+
+@keyframes mt-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mt-toast-enter {
+  animation: mt-toast-in 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mt-dock-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.mt-dock-enter {
+  animation: mt-dock-in 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom hairline range inputs */
+input[type="range"].mt-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 179, 209, 0.28);
+  outline: none;
+}
+
+input[type="range"].mt-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #5aa3ff;
+  border: 2px solid #0d1620;
+  cursor: pointer;
+}
+
+input[type="range"].mt-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #5aa3ff;
+  border: 2px solid #0d1620;
+  cursor: pointer;
+}
