@@ -6,14 +6,14 @@ A 3D coastal city-building and management simulator built with React, TypeScript
 
 Once GitHub Pages is enabled for this repository, play directly in your browser at:
 
-**https://csrohithraj.github.io/metropolis-tycoon-3d/**
+**https://csrohithraj.github.io/-Metropolis-Tycoon-3D../**
 
 ### Enable GitHub Pages (one-time setup)
 
 1. Push the full project to the `main` (or `master`) branch.
 2. Open the repository on GitHub and go to **Settings → Pages**.
-3. Under **Build and deployment → Source**, select **GitHub Actions**.
-4. Open the **Actions** tab and wait for **Deploy to GitHub Pages** to complete (or trigger it manually via **Run workflow**).
+3. Under **Build and deployment → Source**, select **GitHub Actions** and save.
+4. Open the **Actions** tab and run **Deploy to GitHub Pages** (or push a commit). Your game will be live within about a minute.
 
 ## Features
 
