@@ -4,7 +4,6 @@ import {
   CloudRain,
   CloudSun,
   Layers,
-  Languages,
   Pause,
   Play,
   Save,
@@ -27,7 +26,6 @@ interface TopHudProps {
   onSetSpeed: (speed: 0 | 1 | 2 | 4) => void;
   onToggleMute: () => void;
   onOpenDashboard: () => void;
-  onOpenTranslator: () => void;
   onSaveNow: () => void;
   onOpenPause: () => void;
 }
@@ -67,7 +65,6 @@ export function TopHud({
   onSetSpeed,
   onToggleMute,
   onOpenDashboard,
-  onOpenTranslator,
   onSaveNow,
   onOpenPause,
 }: TopHudProps) {
@@ -191,16 +188,6 @@ export function TopHud({
             title="Camera Presets"
           >
             <Camera className="w-4 h-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenTranslator}
-            aria-label="Live Voice Translator"
-            className="p-1.5 rounded-lg text-slate-200 hover:bg-slate-700/50 hover:text-sky-300 transition-colors"
-            title="Live Voice Translator"
-          >
-            <Languages className="w-4 h-4" />
           </button>
 
           <button

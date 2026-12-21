@@ -1,6 +1,0 @@
-{
-  "name": "Metropolis Tycoon 3D",
-  "description": "A sophisticated 3D city-building and management simulator with dynamic traffic AI, zoning, multi-tier roads, day/night & weather, district management, and live voice translation.",
-  "requestFramePermissions": ["microphone"],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

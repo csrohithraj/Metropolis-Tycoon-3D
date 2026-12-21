@@ -3,7 +3,6 @@ import { CheckCircle2, Info, Sparkles, TriangleAlert, X } from 'lucide-react';
 import { BuildDock } from './components/BuildDock';
 import { BuildingInspector } from './components/BuildingInspector';
 import { CityViewport, CityViewportHandle } from './components/CityViewport';
-import { LiveTranslatorDrawer } from './components/LiveTranslatorDrawer';
 import { ManagementModal, ManagementTab } from './components/ManagementModal';
 import { PauseMenu } from './components/PauseMenu';
 import { SettingsModal } from './components/SettingsModal';
@@ -97,7 +96,6 @@ export default function App() {
   const [managementOpen, setManagementOpen] = useState(false);
   const [managementTab, setManagementTab] = useState<ManagementTab>('economy');
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [translatorOpen, setTranslatorOpen] = useState(false);
   const [saveSlots, setSaveSlots] = useState<SaveSlotSummary[]>(() => listSaveSlots());
   const [toasts, setToasts] = useState<CityNotification[]>([]);
 
@@ -672,8 +670,6 @@ export default function App() {
           setManagementOpen(false);
         } else if (settingsOpen) {
           setSettingsOpen(false);
-        } else if (translatorOpen) {
-          setTranslatorOpen(false);
         } else if (selectedEntityId) {
           setSelectedEntityId(null);
         } else {
@@ -694,7 +690,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [screen, settingsOpen, managementOpen, translatorOpen, selectedEntityId, startNewCareer]);
+  }, [screen, settingsOpen, managementOpen, selectedEntityId, startNewCareer]);
 
   const viewportCallbacks = useMemo(
     () => ({
@@ -773,10 +769,6 @@ export default function App() {
               cityAudio.playClick();
               setManagementTab('economy');
               setManagementOpen(true);
-            }}
-            onOpenTranslator={() => {
-              cityAudio.playClick();
-              setTranslatorOpen((prev) => !prev);
             }}
             onSaveNow={() => handleSaveSlot(city.slotId)}
             onOpenPause={() => {
@@ -918,10 +910,6 @@ export default function App() {
         />
       )}
 
-      {translatorOpen && screen !== 'title' && (
-        <LiveTranslatorDrawer onClose={() => setTranslatorOpen(false)} />
-      )}
-
       {screen === 'paused' && !managementOpen && !settingsOpen && (
         <PauseMenu
           cityName={city.cityName}
@@ -931,7 +919,6 @@ export default function App() {
           onSave={() => handleSaveSlot(city.slotId)}
           onOpenSettings={() => setSettingsOpen(true)}
           onReturnToTitle={() => {
-            setTranslatorOpen(false);
             setSelectedEntityId(null);
             setScreen('title');
           }}
