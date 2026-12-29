@@ -30,18 +30,15 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
       - name: Build static site
         env:
-          VITE_BASE_PATH: ./
+          VITE_BASE_PATH: /Metropolis-Tycoon-3D/
         run: |
           npm run build
-          find dist/assets -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} + 2>/dev/null || true
           touch dist/.nojekyll
 
       - name: Upload Pages artifact
