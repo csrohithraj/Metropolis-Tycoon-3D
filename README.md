@@ -12,6 +12,7 @@ Metropolis Tycoon 3D is a browser-based, single-player city-building game. Its a
 - Individual, rotatable building placement with footprint validation, plus road-aligned plots and growable zoning.
 - City management systems for population, demand, taxes, utilities, budgets, services, research, progression, scenarios, missions, loans, and district policies.
 - Water, environmental simulation, day/night, seasons, weather effects, and animated traffic and citizens. Connected homes and workplaces drive graph-routed vehicle agents; their live road occupancy feeds congestion and flow metrics.
+- A compact, responsive gameplay HUD; an on-demand city details panel; a collapsible construction catalog; and an immersive view that hides gameplay panels while keeping a one-click restore control visible.
 - Camera presets, gameplay overlays, a construction grid, management dashboard, and settings/help menus.
 - Three local save slots, autosaving, and version 4 saves with migration support for older save formats.
 
@@ -44,6 +45,8 @@ The active freeform game and the earlier grid-based simulation modules coexist. 
 | `Esc` | Cancel the current tool or close the active menu |
 
 Some controls are context-sensitive. For example, building rotation and terrain history shortcuts apply only in their relevant modes.
+
+During play, choose a construction category to open its item tray; selecting an item collapses the tray, and the dock arrow reopens it. The sliders button beside the management shortcut opens city details, overlays, camera presets, and secondary controls. Choose **Hide interface** for an unobstructed view and **Show interface** to restore construction and management controls.
 
 New roads default to at-grade construction. Raised/tunnel profile data is stored with the road network inside the existing version 4 save format; older saves load with at-grade profiles.
 

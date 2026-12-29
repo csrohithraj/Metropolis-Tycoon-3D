@@ -19,6 +19,8 @@ import {
   Undo2,
   X,
   Zap,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import { useGame } from '../app/GameContext';
 import { BUILDINGS_BY_CATEGORY, BUILDING_CATALOG, CATEGORY_ORDER } from '../data/buildings';
@@ -93,6 +95,17 @@ export const BuildPalette: React.FC = () => {
     rotateBuild,
   } = useGame();
   const [activeCategory, setActiveCategory] = useState<BuildingCategory>('roads');
+  const [paletteExpanded, setPaletteExpanded] = useState(false);
+
+  const chooseBuildType = (type: BuildingDefinition['id']) => {
+    selectBuildType(type);
+    setPaletteExpanded(false);
+  };
+
+  const chooseZone = (zone: ZoneType) => {
+    selectZoneType(zone);
+    setPaletteExpanded(false);
+  };
 
   const items = BUILDINGS_BY_CATEGORY[activeCategory];
   const activeBuild = state.selectedBuildType ? BUILDING_CATALOG[state.selectedBuildType] : null;
@@ -170,7 +183,7 @@ export const BuildPalette: React.FC = () => {
   })();
 
   return (
-    <div className="build-dock-wrapper">
+    <div className={`build-dock-wrapper ${paletteExpanded ? 'is-expanded' : ''}`}>
       {/* Stage 2 Terrain Sculpting Toolbar */}
       {state.toolMode === 'terrain' && (
         <div className="road-options-bar">
@@ -442,21 +455,29 @@ export const BuildPalette: React.FC = () => {
         </div>
       )}
 
-      <div className="build-dock">
+      <div className={`build-dock ${paletteExpanded ? 'expanded' : 'collapsed'}`}>
         {/* Left tool rail */}
-        <div className="tool-rail">
+        <div className="tool-rail" role="toolbar" aria-label="Construction tools">
           <button
             className={`rail-btn ${state.toolMode === 'select' ? 'active' : ''}`}
-            onClick={() => setToolMode('select')}
+            onClick={() => {
+              setToolMode('select');
+              setPaletteExpanded(false);
+            }}
             title="Select / Inspect (V)"
+            aria-label="Select or inspect"
           >
             <MousePointer2 size={14} />
             <span>Select</span>
           </button>
           <button
             className={`rail-btn rail-danger ${state.toolMode === 'bulldoze' ? 'active' : ''}`}
-            onClick={() => setToolMode(state.toolMode === 'bulldoze' ? 'select' : 'bulldoze')}
+            onClick={() => {
+              setToolMode(state.toolMode === 'bulldoze' ? 'select' : 'bulldoze');
+              setPaletteExpanded(false);
+            }}
             title="Demolish (B)"
+            aria-label="Bulldoze"
           >
             <Hammer size={14} />
             <span>Bulldoze</span>
@@ -466,22 +487,31 @@ export const BuildPalette: React.FC = () => {
             onClick={() => rotateBuild(Math.PI / 4)}
             disabled={state.toolMode !== 'build'}
             title="Rotate 45° (R) / 15° (Q, E)"
+            aria-label={`Rotate building ${deg} degrees`}
           >
             <RotateCw size={14} />
             <span>{deg}°</span>
           </button>
           <button
             className={`rail-btn ${state.toolMode === 'terrain' ? 'active' : ''}`}
-            onClick={() => setToolMode(state.toolMode === 'terrain' ? 'select' : 'terrain')}
+            onClick={() => {
+              setToolMode(state.toolMode === 'terrain' ? 'select' : 'terrain');
+              setPaletteExpanded(false);
+            }}
             title="Terrain Sculpting Tools"
+            aria-label="Terrain sculpting tools"
           >
             <Mountain size={14} />
             <span>Terrain</span>
           </button>
           <button
             className="rail-btn"
-            onClick={() => dispatch({ type: 'TOGGLE_MANAGEMENT', open: true, tab: 'districts' })}
+            onClick={() => {
+              dispatch({ type: 'TOGGLE_MANAGEMENT', open: true, tab: 'districts' });
+              setPaletteExpanded(false);
+            }}
             title="Districts & Expansion"
+            aria-label="Districts and expansion"
           >
             <MapPin size={14} />
             <span>Districts</span>
@@ -489,14 +519,20 @@ export const BuildPalette: React.FC = () => {
         </div>
 
         <div className="palette-main">
-          <div className="category-tabs" role="tablist">
+          <div className="category-tabs" role="tablist" aria-label="Construction categories">
             {CATEGORY_ORDER.map((cat) => (
               <button
                 key={cat}
                 role="tab"
                 aria-selected={activeCategory === cat}
+                aria-controls="construction-options"
+                aria-label={CATEGORY_LABELS[cat]}
                 className={`cat-tab ${activeCategory === cat ? 'active' : ''}`}
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setPaletteExpanded(true);
+                }}
+                title={`Browse ${CATEGORY_LABELS[cat]}`}
               >
                 {CATEGORY_ICONS[cat]}
                 <span>{CATEGORY_LABELS[cat]}</span>
@@ -504,7 +540,7 @@ export const BuildPalette: React.FC = () => {
             ))}
           </div>
 
-          <div className="building-cards">
+          <div className="building-cards" id="construction-options" role="tabpanel">
             {activeCategory === 'zoning'
               ? ZONE_ORDER.map((z) => {
                   const meta = ZONE_META[z];
@@ -513,7 +549,7 @@ export const BuildPalette: React.FC = () => {
                     <button
                       key={z}
                       className={`build-card ${selected ? 'selected' : ''}`}
-                      onClick={() => selectZoneType(z)}
+                      onClick={() => chooseZone(z)}
                       title={meta.desc}
                     >
                       <div className="card-swatch" style={{ background: meta.color }}>
@@ -542,7 +578,7 @@ export const BuildPalette: React.FC = () => {
                       className={`build-card ${selected ? 'selected' : ''} ${!unlocked ? 'locked' : ''} ${
                         unlocked && !affordable ? 'unaffordable' : ''
                       }`}
-                      onClick={() => selectBuildType(def.id)}
+                      onClick={() => chooseBuildType(def.id)}
                       title={`${def.name} — ${def.description}`}
                     >
                       <div className="card-swatch" style={{ background: def.color }}>
@@ -570,6 +606,16 @@ export const BuildPalette: React.FC = () => {
                 })}
           </div>
         </div>
+        <button
+          className="palette-toggle"
+          onClick={() => setPaletteExpanded((expanded) => !expanded)}
+          title={paletteExpanded ? 'Close construction options' : 'Browse construction options'}
+          aria-label={paletteExpanded ? 'Close construction options' : 'Browse construction options'}
+          aria-expanded={paletteExpanded}
+          aria-controls="construction-options"
+        >
+          {paletteExpanded ? <ChevronDown size={15} /> : <ChevronUp size={15} />}
+        </button>
       </div>
     </div>
   );

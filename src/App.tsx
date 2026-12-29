@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Eye } from 'lucide-react';
 import { GameProvider, useGame } from './app/GameContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { CityScene } from './game3d/CityScene';
@@ -19,6 +20,7 @@ import { Notifications } from './components/Notifications';
 const GameShell: React.FC = () => {
   const { state, startNewGame } = useGame();
   const [confirmRestartOpen, setConfirmRestartOpen] = useState(false);
+  const [interfaceVisible, setInterfaceVisible] = useState(true);
 
   return (
     <div className="app-root">
@@ -26,18 +28,30 @@ const GameShell: React.FC = () => {
 
       {state.screen === 'menu' && <MainMenu />}
 
-      {state.screen === 'playing' && (
+      {state.screen === 'playing' && interfaceVisible && (
         <>
-          <TopHud />
+          <TopHud onToggleInterface={() => setInterfaceVisible(false)} />
           <TutorialOverlay />
           <BuildingInspector />
           <BuildPalette />
         </>
       )}
 
+      {state.screen === 'playing' && !interfaceVisible && (
+        <button
+          className="immersive-exit"
+          onClick={() => setInterfaceVisible(true)}
+          aria-label="Show interface"
+          title="Show interface"
+        >
+          <Eye size={16} />
+          <span>Show interface</span>
+        </button>
+      )}
+
       <Notifications />
       <NewGameModal />
-      <ManagementDashboard />
+      {interfaceVisible && <ManagementDashboard />}
       <PauseMenu onRequestRestart={() => setConfirmRestartOpen(true)} />
       <SettingsModal />
       <HowToPlayModal />
